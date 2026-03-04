@@ -11,7 +11,7 @@ import qrcode
 
 OUTPUT_DIR = "output"
 CSV_FILE = "dados.csv"
-LOGO_PATH = "assets/logo.png"  # opcional (pode não existir)
+LOGO_PATH = "assets/logo.png" 
 
 def gerar_qr_bytes(texto: str) -> BytesIO:
     qr = qrcode.QRCode(box_size=6, border=1)
@@ -29,20 +29,12 @@ def gerar_certificado(nome: str, curso: str, data: str, codigo: str):
 
     c = canvas.Canvas(filename, pagesize=A4)
     w, h = A4
-
-    # Fundo simples (borda)
     c.setLineWidth(2)
     c.rect(1.2*cm, 1.2*cm, w - 2.4*cm, h - 2.4*cm)
-
-    # Logo (se existir)
     if os.path.exists(LOGO_PATH):
         c.drawImage(LOGO_PATH, 2*cm, h - 4*cm, width=3*cm, height=3*cm, mask="auto")
-
-    # Título
     c.setFont("Helvetica-Bold", 26)
     c.drawCentredString(w/2, h - 4*cm, "CERTIFICADO")
-
-    # Texto principal
     c.setFont("Helvetica", 13)
     c.drawCentredString(w/2, h - 6*cm, "Certificamos que")
 
@@ -57,8 +49,7 @@ def gerar_certificado(nome: str, curso: str, data: str, codigo: str):
 
     c.setFont("Helvetica", 12)
     c.drawCentredString(w/2, h - 12*cm, f"Data: {data}   |   Código: {codigo}")
-
-    # QR Code (aponta para uma verificação simples)
+    # QR Code
     link_verificacao = f"http://127.0.0.1:5000/verificar/{codigo}"
     qr_buf = gerar_qr_bytes(link_verificacao)
     c.drawImage(ImageReader(qr_buf), w - 5*cm, 2.2*cm, width=3.2*cm, height=3.2*cm, mask="auto")
